@@ -29,20 +29,23 @@
         private void InitializeComponent()
         {
             gbCreateTask = new GroupBox();
-            btnClear = new Button();
-            btnAdd = new Button();
-            lblTask = new Label();
+            tbTask = new TextBox();
+            tbDueDate = new TextBox();
             lblDueDate = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
+            lblTask = new Label();
+            btnAdd = new Button();
+            btnClear = new Button();
             groupBox1 = new GroupBox();
+            lbToDo = new ListBox();
+            lblClickComplete = new Label();
             gbCreateTask.SuspendLayout();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // gbCreateTask
             // 
-            gbCreateTask.Controls.Add(textBox2);
-            gbCreateTask.Controls.Add(textBox1);
+            gbCreateTask.Controls.Add(tbTask);
+            gbCreateTask.Controls.Add(tbDueDate);
             gbCreateTask.Controls.Add(lblDueDate);
             gbCreateTask.Controls.Add(lblTask);
             gbCreateTask.Controls.Add(btnAdd);
@@ -54,32 +57,19 @@
             gbCreateTask.TabStop = false;
             gbCreateTask.Text = "Create Task";
             // 
-            // btnClear
+            // tbTask
             // 
-            btnClear.Location = new Point(345, 114);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(94, 29);
-            btnClear.TabIndex = 0;
-            btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = true;
+            tbTask.Location = new Point(120, 30);
+            tbTask.Name = "tbTask";
+            tbTask.Size = new Size(452, 27);
+            tbTask.TabIndex = 5;
             // 
-            // btnAdd
+            // tbDueDate
             // 
-            btnAdd.Location = new Point(478, 114);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 29);
-            btnAdd.TabIndex = 1;
-            btnAdd.Text = "Add";
-            btnAdd.UseVisualStyleBackColor = true;
-            // 
-            // lblTask
-            // 
-            lblTask.AutoSize = true;
-            lblTask.Location = new Point(78, 33);
-            lblTask.Name = "lblTask";
-            lblTask.Size = new Size(43, 20);
-            lblTask.TabIndex = 2;
-            lblTask.Text = "Task :";
+            tbDueDate.Location = new Point(120, 74);
+            tbDueDate.Name = "tbDueDate";
+            tbDueDate.Size = new Size(452, 27);
+            tbDueDate.TabIndex = 4;
             // 
             // lblDueDate
             // 
@@ -90,28 +80,62 @@
             lblDueDate.TabIndex = 3;
             lblDueDate.Text = "Due Date :";
             // 
-            // textBox1
+            // lblTask
             // 
-            textBox1.Location = new Point(120, 74);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(452, 27);
-            textBox1.TabIndex = 4;
+            lblTask.AutoSize = true;
+            lblTask.Location = new Point(78, 33);
+            lblTask.Name = "lblTask";
+            lblTask.Size = new Size(43, 20);
+            lblTask.TabIndex = 2;
+            lblTask.Text = "Task :";
             // 
-            // textBox2
+            // btnAdd
             // 
-            textBox2.Location = new Point(120, 30);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(452, 27);
-            textBox2.TabIndex = 5;
+            btnAdd.Location = new Point(478, 114);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(94, 29);
+            btnAdd.TabIndex = 1;
+            btnAdd.Text = "Add";
+            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
+            // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(345, 114);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(94, 29);
+            btnClear.TabIndex = 0;
+            btnClear.Text = "Clear";
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(lblClickComplete);
+            groupBox1.Controls.Add(lbToDo);
             groupBox1.Location = new Point(62, 201);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(621, 246);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "Tasks To Complete";
+            // 
+            // lbToDo
+            // 
+            lbToDo.FormattingEnabled = true;
+            lbToDo.Location = new Point(20, 70);
+            lbToDo.Name = "lbToDo";
+            lbToDo.Size = new Size(577, 144);
+            lbToDo.TabIndex = 0;
+            // 
+            // lblClickComplete
+            // 
+            lblClickComplete.AutoSize = true;
+            lblClickComplete.Location = new Point(224, 38);
+            lblClickComplete.Name = "lblClickComplete";
+            lblClickComplete.Size = new Size(164, 20);
+            lblClickComplete.TabIndex = 1;
+            lblClickComplete.Text = "Click to Complete Tasks";
             // 
             // BasicToDo
             // 
@@ -124,18 +148,23 @@
             Text = "Basic To Do";
             gbCreateTask.ResumeLayout(false);
             gbCreateTask.PerformLayout();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
 
         private GroupBox gbCreateTask;
-        private TextBox textBox2;
-        private TextBox textBox1;
+        private TextBox tbTask;
+        private TextBox tbDueDate;
         private Label lblDueDate;
         private Label lblTask;
         private Button btnAdd;
         private Button btnClear;
         private GroupBox groupBox1;
+        private ListBox listBox1;
+        private ListBox lbToDo;
+        private Label lblClickComplete;
     }
 }
